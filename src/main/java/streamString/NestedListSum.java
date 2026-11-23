@@ -1,6 +1,8 @@
 package streamString;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class NestedListSum {
     public static void main(String[] args) {
@@ -15,6 +17,12 @@ public class NestedListSum {
 
         System.out.println(numberList);
         System.out.println("sum of each list number=>" + sumofList);
+
+
+        Map<List<Integer>,Integer> result=  numberList.stream().collect(Collectors.toMap(list->list,
+                list->list.stream().mapToInt(Integer::intValue).sum()));
+        System.out.println("sum of each list number=>"+result);
+        
     }
 
 }
