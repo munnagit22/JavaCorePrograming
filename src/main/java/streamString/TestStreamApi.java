@@ -89,6 +89,11 @@ public class TestStreamApi {
 //        List<String> personName3=  people.stream().filter(p->p.getAge()>18).map(Person::getName).sorted().toList()  ;
 //
 //        System.out.println();
+
+
+        Optional<Character>ccc= str.chars().mapToObj(c->(char)c).collect(Collectors.groupingBy(c->c,  LinkedHashMap::new,Collectors.counting())).entrySet().stream().filter(v->v.getValue()==1).map(e->e.getKey()).findFirst();
+        System.out.println("First No repeated char==>"+ccc);
+
 //
 
     }
