@@ -49,6 +49,8 @@ public class Reverse {
         int[] ar1 = {3, 5, 8, 9};
         int[] ar2 = {10, 2, 1, 4, 89};
 
+
+
         Integer max = IntStream.concat(IntStream.of(ar1), IntStream.of(ar2)).distinct().boxed()
                 .sorted(Comparator.reverseOrder()).findFirst().orElse(null);
         System.out.println("Max Number==>" + max);

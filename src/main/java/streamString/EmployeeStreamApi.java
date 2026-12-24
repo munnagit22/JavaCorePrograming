@@ -1,6 +1,7 @@
 package streamString;
 
 import java.util.*;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 public class EmployeeStreamApi {
@@ -25,6 +26,12 @@ public class EmployeeStreamApi {
 
         List<EmployeeEntity> list = employees.stream().sorted(Comparator.comparing(EmployeeEntity::getSalary).reversed()).toList();
         System.out.println("Employee sorted by salary in Descending order ==>" + list);
+
+
+
+
+
+
 
 
         // Get Employee salary according to Dept
@@ -108,6 +115,10 @@ public class EmployeeStreamApi {
                 ,Collectors.mapping(EmployeeEntity::getName,Collectors.toList())));
 
         System.out.println( "Employee's name list Group by First Letter"+empNameByFirstChar);
+
+        Predicate<Integer> even= n->n>2;
+
+        System.out.println("Even number==>"+even.test(5));
 
 
 //        Map<String, List<EmployeeEntity>> collect = employees.stream().collect(Collectors.groupingBy(employee->employee.getName().charAt(0)));

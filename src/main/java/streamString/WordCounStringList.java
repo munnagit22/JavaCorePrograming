@@ -18,5 +18,23 @@ public class WordCounStringList {
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (v1, v2) -> v1, LinkedHashMap::new));
         System.out.println(wordMap);
         System.out.println("Final List==>"+finalList);
+
+        List<List<Integer>> list = List.of(
+                List.of(1, 2, 3),
+                List.of(2, 3, 4),
+                List.of(4, 5, 6)
+        );
+
+        List<Integer> result = list.stream()
+                .flatMap(List::stream)
+                .distinct()
+                .toList();
+
+        System.out.println(result);
+
+
+
     }
+
+
 }

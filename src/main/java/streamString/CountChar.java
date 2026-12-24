@@ -1,6 +1,7 @@
 package streamString;
 
 
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -73,7 +74,6 @@ public class CountChar {
 //        System.out.println("Word count in String===>"+wordCnt);
 
         String originalStr = "Capgemini Training";
-
         String reverseStr = IntStream.range(0, originalStr.length())
                 .mapToObj(i -> String.valueOf(originalStr.charAt(originalStr.length() - 1 - i))).collect(Collectors.joining());
         System.out.println("Reverse String==>" + reverseStr);
@@ -94,7 +94,6 @@ public class CountChar {
 
         Character c = charCountMap.entrySet().stream().max(Map.Entry.comparingByValue())
                 .map(Map.Entry::getKey).orElse(null);
-
         System.out.println(charCountMap);
         System.out.println("max repeated char==>" + c);
 
@@ -104,6 +103,16 @@ public class CountChar {
                         .append(strEvenln.charAt(s)))
                 .collect(Collectors.joining());
         System.out.println(repeatedCharWor);
+//        Group the element based on anagram words
+
+        List<String> word= List.of("cat", "dog", "god" , "eat" , "ate");
+
+        Map<String,List<String>> result= word.stream().collect(Collectors.groupingBy(w->w.chars().sorted()
+
+                .collect(StringBuilder::new, StringBuilder::appendCodePoint,StringBuilder::append)
+                .toString()));
+        System.out.println("result==>" + result);
+
 
     }
 

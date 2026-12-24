@@ -12,7 +12,7 @@ public final class TestImmutableClass {
 
     TestImmutableClass(int id, List<String> name, Date dob) {
         this.id = id;
-        this.name = new ArrayList<>(name); // defenshib copy
+        this.name = new ArrayList<>(name);
         this.dob = new Date();
     }
 
